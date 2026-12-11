@@ -240,6 +240,10 @@ rh-card {
 .felt-start__intro-icon {
   inline-size: 64px;
   block-size: 64px;
+  object-fit: contain;
+  display: block;
+}
+.felt-start__intro-icon:not(.felt-start__intro-icon--img) {
   display: grid;
   place-items: center;
   border-radius: 12px;
@@ -278,24 +282,7 @@ rh-card {
   max-inline-size: 170px;
   object-fit: contain;
 }
-.felt-card-logo--pf {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--rh-font-family-heading, RedHatDisplay, sans-serif);
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: -0.01em;
-}
-.felt-card-logo--pf::before {
-  content: "";
-  inline-size: 28px;
-  block-size: 28px;
-  border-radius: 50%;
-  background: #0066cc;
-  display: inline-block;
-  flex-shrink: 0;
-}
+
 
 /* ── FAQ ── */
 .felt-faq__heading {
