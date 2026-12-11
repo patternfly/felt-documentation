@@ -1,0 +1,22 @@
+{
+  "name": "felt-documentation",
+  "version": "0.1.0",
+  "description": "Documentation site for the Felt design system",
+  "type": "module",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "build:gh": "eleventy --pathprefix=/felt-documentation/",
+    "lint": "echo \"lint placeholder\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@rhds/elements": "^5.0.0",
+    "@rhds/tokens": "^3.2.0"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}
