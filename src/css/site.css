@@ -3,9 +3,9 @@
 /* Global reset via RHDS tokens is already loaded; keep custom minimal */
 :root {
   color-scheme: light;
-  /* ── Felt theme overrides on RHDS tokens ──
-     Figma card (95:97, 102:667 etc.) is rounded-[16px]; RHDS default is 3px.
-     This is the deliberate Felt divergence, scoped as a theme override. */
+}
+.felt-theme {
+  /* Felt overrides on RHDS tokens — card radius is the intentional divergence */
   --rh-border-radius-default: 16px;
   --rh-border-radius-lg: 16px;
 }
@@ -153,23 +153,35 @@ body {
 }
 .felt-hero__heading {
   font-family: var(--rh-font-family-heading, RedHatDisplay, "Red Hat Display", sans-serif);
-  font-weight: var(--rh-font-weight-heading-bold, 700);
-  line-height: var(--rh-line-height-heading, 1.2);
-  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 400;
+  line-height: 56px;
+  font-size: 48px;
   margin: 0 0 var(--rh-space-lg, 16px);
   letter-spacing: -0.02em;
   color: var(--rh-color-text-primary, #151515);
 }
-.felt-hero__heading em {
-  font-style: normal;
+.felt-hero__heading strong {
+  font-weight: 700;
   color: var(--rh-color-brand-red, #ee0000);
 }
+.felt-hero__heading span {
+  display: block;
+}
 .felt-hero__lede {
-  font-size: var(--rh-font-size-body-text-lg, 1.125rem);
-  line-height: var(--rh-line-height-body-text-lg, 1.5);
-  color: var(--rh-color-text-secondary, #4d4d4d);
+  font-family: var(--rh-font-family-body-text, RedHatText, "Red Hat Text", sans-serif);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--rh-color-text-primary, #151515);
   margin: 0;
   max-width: 42rem;
+}
+.felt-hero__lede strong {
+  font-weight: 500;
+}
+@media (min-width: 1680px) {
+  .felt-hero__heading { font-size: 80px; line-height: 88px; }
+  .felt-hero__lede { font-size: 18px; line-height: 27px; }
 }
 /* Hero illustration — Figma exports (phone 246×215 from node 102:625, 4K 555×485 from 95:117) */
 .felt-hero__art {
@@ -233,8 +245,9 @@ body {
 .felt-start__intro rh-card {
   --rh-card-heading-font-size: var(--rh-font-size-heading-xs, 1.25rem);
 }
-/* Felt override: project felt intro card + building cards all round */
-rh-card {
+/* Felt override: cards round (Figma 95:97 is 16px vs RHDS 3px) */
+.felt-theme rh-card,
+.felt-theme .felt-article-card {
   --rh-border-radius-default: 16px;
 }
 .felt-start__intro-icon {

@@ -32,8 +32,8 @@ description: The Felt Design System is our combined marketing and product design
         </picture>
       </div>
       <div class="felt-hero__text">
-        <h1 id="hero-heading" class="felt-hero__heading">One company, One brand, <em>One system</em></h1>
-        <p class="felt-hero__lede">The Felt Design System is our combined marketing and product design system, created to deliver Red Hat's next generation of user experiences. Felt will bring design guidance, documentation, and skills that AI agents can integrate into your tools and workflows, helping you move faster and keep your UI consistent. Stay tuned as we continue pushing the boundaries of what a modern and AI-enabled design system can achieve.</p>
+        <h1 id="hero-heading" class="felt-hero__heading"><span>One company,</span><span>One brand,</span><strong>One system</strong></h1>
+        <p class="felt-hero__lede">The <strong>Felt Design System</strong> is our combined marketing and product design system, created to deliver Red Hat's next generation of user experiences.<br /><br />Felt will bring design guidance, documentation, and skills that AI agents can integrate into your tools and workflows, helping you move faster and keep your UI consistent. <strong>Stay tuned</strong> as we continue pushing the boundaries of what a modern and AI-enabled design system can achieve.</p>
       </div>
     </div>
   </div>
@@ -184,4 +184,15 @@ description: The Felt Design System is our combined marketing and product design
   import "@rhds/elements/rh-accordion/rh-accordion-header.js";
   import "@rhds/elements/rh-accordion/rh-accordion-panel.js";
   import "@rhds/elements/rh-footer/rh-footer-universal.js";
+
+  // Enforce single-open accordion (Figma is 4 panels, spec says single)
+  document.addEventListener("DOMContentLoaded", () => {
+    const acc = document.querySelector("rh-accordion");
+    if (!acc) return;
+    acc.addEventListener("expand", () => {
+      const expanded = [...acc.querySelectorAll("rh-accordion-header[expanded]")];
+      if (expanded.length <= 1) return;
+      for (const h of expanded.slice(0, -1)) h.expanded = false;
+    });
+  });
 </script>
