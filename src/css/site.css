@@ -208,7 +208,7 @@ body {
 
 /* ── START BUILDING ── */
 .felt-start {
-  background: var(--rh-color-surface-lighter, #f5f5f5);
+  background: transparent;
 }
 .felt-start__kicker {
   font-family: var(--rh-font-family-heading, RedHatDisplay, sans-serif);
@@ -365,7 +365,7 @@ rh-accordion {
 
 /* ── CONTACT ── */
 .felt-contact {
-  background: var(--rh-color-surface-lighter, #f5f5f5);
+  background: transparent;
   text-align: start;
 }
 @media (min-width: 768px) {
