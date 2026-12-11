@@ -171,55 +171,20 @@ body {
   margin: 0;
   max-width: 42rem;
 }
-/* Hero illustration — phone placeholder vs desktop ornament */
+/* Hero illustration — Figma exports (phone 246×215 from node 102:625, 4K 555×485 from 95:117) */
 .felt-hero__art {
   inline-size: 246px;
   block-size: 215px;
   position: relative;
   flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
 }
-.felt-hero__art-inner {
+.felt-hero__art img {
   inline-size: 100%;
   block-size: 100%;
-  border-radius: 12px;
-  background:
-    radial-gradient(120% 80% at 30% 20%, #ffcccc 0%, transparent 60%),
-    radial-gradient(100% 100% at 70% 80%, #cc0000 0%, #ee0000 40%, #aa0000 100%);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border: 1px solid var(--rh-color-border-subtle, #e0e0e0);
-}
-.felt-hero__art-hat {
-  font-size: 4rem;
-  line-height: 1;
-  filter: drop-shadow(0 4px 12px rgba(0,0,0,.15));
-}
-.felt-hero__art-badge {
-  position: absolute;
-  inline-size: 72px;
-  block-size: 72px;
-  border-radius: 16px;
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  font-size: 0.65rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  box-shadow: var(--rh-box-shadow-sm, 0 2px 8px rgba(0,0,0,.12));
-}
-.felt-hero__art-badge--rh {
-  inset-block-end: -8px;
-  inset-inline-start: -8px;
-  background: #fff;
-  color: #ee0000;
-  border: 1px solid var(--rh-color-border-subtle, #e0e0e0);
-}
-.felt-hero__art-badge--pf {
-  inset-block-end: -8px;
-  inset-inline-end: -8px;
-  background: #151515;
-  color: #fff;
+  object-fit: cover;
+  display: block;
 }
 
 @media (min-width: 992px) {
