@@ -212,7 +212,7 @@ body {
 }
 
 @media (min-width: 768px) {
-  .felt-hero__art { inline-size: 360px; block-size: 290px; }
+  .felt-hero__art { inline-size: 458px; block-size: 400px; }
 }
 @media (min-width: 992px) {
   .felt-hero__grid {
