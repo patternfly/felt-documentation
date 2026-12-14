@@ -77,9 +77,11 @@ body {
   .felt-container { max-width: 1376px; }
 }
 
-/* Section rhythm — Figma uses 32–80px gaps */
 .felt-section {
-  padding-block: var(--rh-space-4xl, 64px);
+  padding-block: var(--rh-space-2xl, 32px);
+}
+@media (min-width: 768px) {
+  .felt-section { padding-block: var(--rh-space-4xl, 64px); }
 }
 .felt-section + .felt-section {
   border-block-start: 1px solid transparent;
