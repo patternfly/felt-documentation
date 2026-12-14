@@ -159,6 +159,7 @@ body {
   margin: 0 0 var(--rh-space-lg, 16px);
   letter-spacing: -0.02em;
   color: var(--rh-color-text-primary, #151515);
+  text-align: center;
 }
 .felt-hero__heading strong {
   font-weight: 700;
@@ -173,11 +174,17 @@ body {
   font-size: 16px;
   line-height: 24px;
   color: var(--rh-color-text-primary, #151515);
-  margin: 0;
+  margin: 0 auto;
   max-width: 42rem;
+  text-align: center;
 }
 .felt-hero__lede strong {
   font-weight: 500;
+}
+@media (min-width: 992px) {
+  .felt-hero__heading,
+  .felt-hero__lede { text-align: left; }
+  .felt-hero__lede { margin-inline: 0; }
 }
 @media (min-width: 1680px) {
   .felt-hero__heading { font-size: 80px; line-height: 88px; }
