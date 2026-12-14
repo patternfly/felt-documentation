@@ -156,7 +156,7 @@ body {
 .felt-hero__heading {
   font-family: var(--rh-font-family-heading, RedHatDisplay, "Red Hat Display", sans-serif);
   font-weight: 400;
-  line-height: 44px;
+  line-height: 50px;
   font-size: 48px;
   margin: 0 0 var(--rh-space-2xl, 32px);
   letter-spacing: 0;
@@ -167,11 +167,11 @@ body {
   font-weight: 700;
   color: var(--rh-color-brand-red, #ee0000);
   display: block;
-  line-height: 44px;
+  line-height: 50px;
 }
 .felt-hero__heading span {
   display: block;
-  line-height: 44px;
+  line-height: 50px;
 }
 .felt-hero__lede {
   font-family: var(--rh-font-family-body-text, RedHatText, "Red Hat Text", sans-serif);
@@ -194,7 +194,7 @@ body {
 @media (min-width: 1680px) {
   .felt-hero__heading,
   .felt-hero__heading span,
-  .felt-hero__heading strong { font-size: 80px; line-height: 74px; }
+  .felt-hero__heading strong { font-size: 80px; line-height: 78px; }
   .felt-hero__lede { font-size: 18px; line-height: 27px; }
 }
 /* Hero illustration — Figma exports (phone 246×215 from node 102:625, 4K 555×485 from 95:117) */
