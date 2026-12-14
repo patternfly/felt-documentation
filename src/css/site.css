@@ -218,11 +218,14 @@ body {
   .felt-hero__grid {
     flex-direction: row;
     align-items: center;
-    gap: var(--rh-space-4xl, 64px);
+    gap: 129px;
   }
   .felt-hero__text { order: 1; flex: 1 1 0; min-width: 0; }
   .felt-hero__illustration { order: 2; flex: 0 0 auto; }
   .felt-hero__art { inline-size: 420px; block-size: 340px; }
+}
+@media (min-width: 1680px) {
+  .felt-hero__grid { gap: 149px; }
 }
 @media (min-width: 1200px) {
   .felt-hero { padding-block: 80px 64px; }
