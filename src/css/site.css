@@ -1,0 +1,439 @@
+/* Felt landing page — RHDS tokens first, custom only where Figma diverges */
+
+/* Global reset via RHDS tokens is already loaded; keep custom minimal */
+:root {
+  color-scheme: light;
+}
+.felt-theme {
+  /* Felt overrides on RHDS tokens — card radius is the intentional divergence */
+  --rh-border-radius-default: 16px;
+  --rh-border-radius-lg: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--rh-font-family-body-text, RedHatText, "Red Hat Text", Helvetica, Arial, sans-serif);
+  color: var(--rh-color-text-primary, #151515);
+  background: var(--rh-color-surface-lightest, #fff);
+  line-height: var(--rh-line-height-body-text, 1.5);
+}
+
+/* Skip link */
+.felt-skip-link {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  transform: translateY(-100%);
+  padding: var(--rh-space-md, 8px) var(--rh-space-lg, 16px);
+  background: var(--rh-color-surface-darkest, #151515);
+  color: var(--rh-color-text-primary-on-dark, #fff);
+  text-decoration: none;
+  z-index: 1000;
+}
+.felt-skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Layout container — mirrors Figma gutters
+   Phone: 16px gutters (328 content in 360)
+   Phablet: 16px
+   Tablet: 32px
+   Desktop-small: centred with max 1080-ish
+   Desktop-large: centred
+   4K: 1232 gutters, 1376 content centered in 3840
+*/
+.felt-container {
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: var(--rh-space-lg, 16px);
+}
+
+@media (min-width: 576px) {
+  .felt-container { padding-inline: var(--rh-space-xl, 24px); }
+}
+@media (min-width: 768px) {
+  .felt-container { padding-inline: var(--rh-space-2xl, 32px); }
+}
+@media (min-width: 992px) {
+  .felt-container { padding-inline: var(--rh-space-4xl, 64px); }
+}
+@media (min-width: 1200px) {
+  .felt-container { max-width: 1200px; }
+}
+@media (min-width: 1680px) {
+  .felt-container { max-width: 1376px; }
+}
+@media (min-width: 3840px) {
+  .felt-container { max-width: 1376px; }
+}
+
+.felt-section {
+  padding-block: 64px;
+}
+@media (min-width: 768px) {
+  .felt-section { padding-block: 96px; }
+}
+.felt-section + .felt-section {
+  border-block-start: 1px solid transparent;
+}
+.felt-section--tight {
+  padding-block: var(--rh-space-2xl, 32px);
+}
+
+/* ── NAV — minimal bar, logo only ── */
+.felt-nav {
+  display: flex;
+  align-items: center;
+  block-size: 72px;
+  background: var(--rh-color-surface-lightest, #fff);
+  border-block-end: 1px solid var(--rh-color-border-subtle, #c7c7c7);
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 100;
+}
+.felt-nav__inner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.felt-nav__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--rh-space-md, 8px);
+  text-decoration: none;
+  color: inherit;
+}
+.felt-nav__logo-mark {
+  inline-size: 32px;
+  block-size: 24px;
+  flex-shrink: 0;
+}
+.felt-nav__logo-word {
+  font-family: var(--rh-font-family-heading, RedHatDisplay, "Red Hat Display", sans-serif);
+  font-weight: var(--rh-font-weight-heading-bold, 700);
+  font-size: var(--rh-font-size-body-text-lg, 1.125rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.felt-nav__logo-word span {
+  font-weight: var(--rh-font-weight-body-text-regular, 400);
+  color: var(--rh-color-text-secondary, #4d4d4d);
+}
+@media (min-width: 3840px) {
+  .felt-nav { block-size: 82px; }
+  .felt-nav__logo-mark { inline-size: 42px; block-size: 32px; }
+}
+
+/* ── HERO ── */
+.felt-hero {
+  background: var(--rh-color-surface-lightest, #fff);
+  padding-block: var(--rh-space-4xl, 64px) var(--rh-space-3xl, 48px);
+}
+.felt-hero__grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rh-space-2xl, 32px);
+}
+.felt-hero__text {
+  order: 2;
+}
+.felt-hero__illustration {
+  order: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.felt-hero__heading {
+  font-family: var(--rh-font-family-heading, RedHatDisplay, "Red Hat Display", sans-serif);
+  font-weight: 400;
+  line-height: 50px;
+  font-size: 48px;
+  margin: 0 0 var(--rh-space-2xl, 32px);
+  letter-spacing: 0;
+  color: var(--rh-color-text-primary, #151515);
+  text-align: center;
+}
+.felt-hero__heading strong {
+  font-weight: 700;
+  color: var(--rh-color-brand-red, #ee0000);
+  display: block;
+  line-height: 50px;
+}
+.felt-hero__heading span {
+  display: block;
+  line-height: 50px;
+}
+.felt-hero__lede {
+  font-family: var(--rh-font-family-body-text, RedHatText, "Red Hat Text", sans-serif);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--rh-color-text-primary, #151515);
+  margin: 0 auto;
+  max-width: 42rem;
+  text-align: center;
+}
+.felt-hero__lede strong {
+  font-weight: 500;
+}
+@media (min-width: 992px) {
+  .felt-hero__heading,
+  .felt-hero__lede { text-align: left; }
+  .felt-hero__lede { margin-inline: 0; }
+}
+@media (min-width: 1680px) {
+  .felt-hero__heading,
+  .felt-hero__heading span,
+  .felt-hero__heading strong { font-size: 80px; line-height: 78px; }
+  .felt-hero__lede { font-size: 18px; line-height: 27px; }
+}
+/* Hero illustration — Figma exports (phone 246×215 from node 102:625, 4K 555×485 from 95:117) */
+.felt-hero__art {
+  inline-size: 246px;
+  block-size: 215px;
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.felt-hero__art img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .felt-hero__art { inline-size: 458px; block-size: 400px; }
+}
+@media (min-width: 992px) {
+  .felt-hero__grid {
+    flex-direction: row;
+    align-items: center;
+    gap: 129px;
+  }
+  .felt-hero__text { order: 1; flex: 1 1 0; min-width: 0; }
+  .felt-hero__illustration { order: 2; flex: 0 0 auto; }
+  .felt-hero__art { inline-size: 420px; block-size: 340px; }
+}
+@media (min-width: 1680px) {
+  .felt-hero__grid { gap: 149px; }
+}
+@media (min-width: 1200px) {
+  .felt-hero { padding-block: 80px 64px; }
+  .felt-hero__heading { font-size: 3.25rem; }
+  .felt-hero__art { inline-size: 500px; block-size: 420px; }
+}
+@media (min-width: 1680px) {
+  .felt-hero__art { inline-size: 555px; block-size: 485px; }
+}
+
+/* ── START BUILDING ── */
+.felt-start {
+  background: transparent;
+}
+.felt-start__kicker {
+  font-family: var(--rh-font-family-heading, RedHatDisplay, sans-serif);
+  font-size: var(--rh-font-size-heading-sm, 1.5rem);
+  font-weight: var(--rh-font-weight-heading-medium, 500);
+  line-height: var(--rh-line-height-heading, 1.3);
+  text-align: center;
+  margin: 0 0 var(--rh-space-2xl, 32px);
+}
+.felt-start__lead {
+  text-align: center;
+  color: var(--rh-color-text-secondary, #4d4d4d);
+  font-size: var(--rh-font-size-body-text-md, 1rem);
+  max-width: 32rem;
+  margin: 0 auto var(--rh-space-2xl, 32px);
+}
+.felt-start__intro {
+  margin-block-end: var(--rh-space-2xl, 32px);
+  max-width: 906px;
+  margin-inline: auto;
+}
+.felt-start__intro rh-card {
+  --rh-card-heading-font-size: var(--rh-font-size-heading-xs, 1.25rem);
+}
+/* Felt override: cards round (Figma 95:97 is 16px vs RHDS 3px) */
+.felt-theme rh-card,
+.felt-theme .felt-article-card {
+  --rh-border-radius-default: 16px;
+}
+.felt-start__intro-icon {
+  inline-size: 64px;
+  block-size: 64px;
+  object-fit: contain;
+  display: block;
+}
+.felt-start__intro-icon:not(.felt-start__intro-icon--img) {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--rh-color-surface-lightest, #fff);
+  border: 1px solid var(--rh-color-border-subtle, #e0e0e0);
+  font-size: 1.75rem;
+}
+.felt-start__grid {
+  display: grid;
+  gap: var(--rh-space-xl, 24px);
+}
+@media (min-width: 768px) {
+  .felt-start__grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1680px) {
+  .felt-start__grid { max-width: 906px; margin-inline: auto; }
+}
+
+/* RHDS card link styling */
+.felt-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rh-space-md, 8px);
+  color: var(--rh-color-interactive-primary-default, #06c);
+  font-weight: var(--rh-font-weight-body-text-medium, 500);
+  font-size: var(--rh-font-size-body-text-md, 1rem);
+  text-decoration: none;
+}
+.felt-card-cta:hover {
+  color: var(--rh-color-interactive-primary-hover, #004080);
+  text-decoration: underline;
+}
+.felt-card-logo {
+  block-size: 40px;
+  inline-size: auto;
+  max-inline-size: 170px;
+  object-fit: contain;
+}
+
+
+/* ── FAQ ── */
+.felt-faq__heading {
+  font-family: var(--rh-font-family-heading, RedHatDisplay, sans-serif);
+  font-size: var(--rh-font-size-heading-sm, 1.5rem);
+  font-weight: var(--rh-font-weight-heading-medium, 500);
+  line-height: var(--rh-line-height-heading, 1.3);
+  margin: 0 0 var(--rh-space-xl, 24px);
+}
+rh-accordion {
+  --rh-color-surface-lightest: var(--rh-color-surface-lightest, #fff);
+}
+
+/* ── ARTICLES ── */
+.felt-articles {
+  background: var(--rh-color-surface-lightest, #fff);
+}
+.felt-articles__heading {
+  font-family: var(--rh-font-family-heading, RedHatDisplay, sans-serif);
+  font-size: var(--rh-font-size-heading-sm, 1.5rem);
+  font-weight: var(--rh-font-weight-heading-medium, 500);
+  line-height: var(--rh-line-height-heading, 1.3);
+  margin: 0 0 var(--rh-space-xl, 24px);
+}
+.felt-articles__grid {
+  display: grid;
+  gap: var(--rh-space-xl, 24px);
+}
+@media (min-width: 768px) {
+  .felt-articles__grid { grid-template-columns: repeat(3, 1fr); }
+}
+.felt-article-card {
+  border: 1px solid var(--rh-color-border-subtle, #c7c7c7);
+  border-radius: var(--rh-border-radius-default, 16px);
+  overflow: hidden;
+  background: var(--rh-color-surface-lightest, #fff);
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.felt-article-card:hover {
+  border-color: var(--rh-color-border-strong, #151515);
+  box-shadow: var(--rh-box-shadow-sm, 0 2px 8px rgba(0,0,0,.08));
+}
+.felt-article-card__media {
+  aspect-ratio: 16 / 9;
+  background: var(--rh-color-surface-lighter, #f2f2f2);
+  display: grid;
+  place-items: center;
+  color: var(--rh-color-text-secondary, #6a6e73);
+  font-size: 0.875rem;
+  overflow: hidden;
+}
+.felt-article-card__media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+}
+.felt-article-card__body {
+  padding: var(--rh-space-lg, 16px) var(--rh-space-xl, 24px) var(--rh-space-xl, 24px);
+  flex: 1;
+}
+.felt-article-card__heading {
+  font-family: var(--rh-font-family-heading, RedHatDisplay, sans-serif);
+  font-size: var(--rh-font-size-heading-xs, 1.25rem);
+  font-weight: var(--rh-font-weight-heading-medium, 500);
+  line-height: var(--rh-line-height-heading, 1.3);
+  margin: 0;
+}
+.felt-article-card__heading a {
+  color: inherit;
+  text-decoration: none;
+}
+.felt-article-card__heading a:hover {
+  color: var(--rh-color-interactive-primary-default, #06c);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── CONTACT ── */
+.felt-contact {
+  background: transparent;
+  text-align: start;
+}
+@media (min-width: 768px) {
+  .felt-contact { text-align: start; }
+  .felt-contact .felt-container { display: flex; align-items: baseline; gap: var(--rh-space-2xl, 32px); }
+}
+.felt-contact__heading {
+  font-family: var(--rh-font-family-heading, RedHatDisplay, sans-serif);
+  font-size: var(--rh-font-size-heading-xs, 1.25rem);
+  font-weight: var(--rh-font-weight-heading-medium, 500);
+  margin: 0 0 var(--rh-space-md, 8px);
+}
+.felt-contact__body {
+  color: var(--rh-color-text-secondary, #4d4d4d);
+  margin: 0;
+  font-size: var(--rh-font-size-body-text-md, 1rem);
+}
+.felt-contact__body a {
+  color: var(--rh-color-interactive-primary-default, #06c);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── FOOTER — universal only, faithful to Figma ── */
+rh-footer-universal {
+  display: block;
+}
+
+/* ── Utilities ── */
+.felt-visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  block-size: 1px;
+  inline-size: 1px;
+  margin: -1px;
+  white-space: nowrap;
+}

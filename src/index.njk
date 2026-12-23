@@ -1,0 +1,198 @@
+---
+layout: base
+title: Felt Design System — One company, One brand, One system
+description: The Felt Design System is our combined marketing and product design system — delivering Red Hat's next generation of user experiences.
+---
+
+<!-- ═════════════════ NAV — minimal, logo only ═════════════════ -->
+<header class="felt-nav" role="banner">
+  <div class="felt-nav__inner felt-container">
+    <a class="felt-nav__logo" href="{{ '/' | url }}" aria-label="Felt — home">
+      <svg class="felt-nav__logo-mark" viewBox="0 0 32 24" aria-hidden="true" focusable="false">
+        <path d="M16 2 C13 2 11 4 10 6 L12 8 C13 6.5 14.5 5.5 16 5.5 C17.5 5.5 19 6.5 20 8 L22 6 C21 4 19 2 16 2Z" fill="#ee0000"/>
+        <ellipse cx="16" cy="12" rx="11" ry="7" fill="#ee0000"/>
+        <path d="M5 12 Q16 4 27 12 Q16 20 5 12Z" fill="#000"/>
+        <ellipse cx="16" cy="11.5" rx="8" ry="4.5" fill="#ee0000" opacity="0.9"/>
+      </svg>
+      <span class="felt-nav__logo-word">Felt <span>Design System</span></span>
+    </a>
+  </div>
+</header>
+
+<main id="main-content">
+
+<!-- ═════════════════ HERO ═════════════════ -->
+<section class="felt-hero" aria-labelledby="hero-heading">
+  <div class="felt-container">
+    <div class="felt-hero__grid">
+      <div class="felt-hero__illustration" aria-hidden="true">
+        <picture class="felt-hero__art">
+          <source srcset="{{ '/assets/images/hero-4k.png' | url }}" media="(min-width: 992px)" />
+          <img src="{{ '/assets/images/hero-phone.png' | url }}" alt="" width="246" height="215" loading="eager" decoding="async" />
+        </picture>
+      </div>
+      <div class="felt-hero__text">
+        <h1 id="hero-heading" class="felt-hero__heading"><span>One company,</span><span>One brand,</span><strong>One system</strong></h1>
+        <p class="felt-hero__lede">The <strong>Felt Design System</strong> is our combined marketing and product design system, created to deliver Red Hat's next generation of user experiences.<br /><br />Felt will bring design guidance, documentation, and skills that AI agents can integrate into your tools and workflows, helping you move faster and keep your UI consistent. <strong>Stay tuned</strong> as we continue pushing the boundaries of what a modern and AI-enabled design system can achieve.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ START BUILDING ═════════════════ -->
+<section class="felt-section felt-start" aria-labelledby="start-heading">
+  <div class="felt-container">
+    <h2 id="start-heading" class="felt-start__kicker">Start building toward Felt</h2>
+
+    <div class="felt-start__intro">
+      <rh-card>
+        <img slot="header" class="felt-start__intro-icon felt-start__intro-icon--img" src="{{ '/assets/images/icon-felt.png' | url }}" alt="" width="64" height="64" loading="lazy" />
+        <h3 slot="header">Project Felt</h3>
+        <p>Project Felt is a theme that unifies our brand, marketing, and product experiences. It's also a future bridge to a shared foundation where Red Hat is consistently recognizable across all website and product touchpoints.</p>
+      </rh-card>
+    </div>
+
+    <p class="felt-start__lead">Both of our design systems are still being maintained, so pick the system that works best for your needs.</p>
+
+    <div class="felt-start__grid">
+      <rh-card>
+        <img class="felt-card-logo" slot="header" src="{{ '/assets/images/logo-redhat.png' | url }}" alt="Red Hat" width="170" height="40" loading="lazy" />
+        <h3 slot="header">Red Hat Design System (RHDS)</h3>
+        <p>The Red Hat Design System (RHDS) gives teams the building blocks to create branded marketing experiences.</p>
+        <rh-cta slot="footer" href="#">
+          <a href="#">Build with Project Felt for RHDS</a>
+        </rh-cta>
+      </rh-card>
+
+      <rh-card>
+        <img class="felt-card-logo" slot="header" src="{{ '/assets/images/logo-patternfly.png' | url }}" alt="PatternFly" width="172" height="40" loading="lazy" />
+        <h3 slot="header">PatternFly</h3>
+        <p>PatternFly provides reusable patterns and components to help teams simplify complex enterprise workflows.</p>
+        <rh-cta slot="footer" href="#">
+          <a href="#">Build with Project Felt for PatternFly</a>
+        </rh-cta>
+      </rh-card>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ FAQs ═════════════════ -->
+<section class="felt-section" aria-labelledby="faq-heading">
+  <div class="felt-container">
+    <h2 id="faq-heading" class="felt-faq__heading">Frequently asked questions</h2>
+    <rh-accordion>
+      <rh-accordion-header>What is Felt and how does it relate to RHDS and PatternFly?</rh-accordion-header>
+      <rh-accordion-panel>
+        <p>Felt is the unified theme and design foundation that will connect Red Hat's marketing and product experiences. RHDS and PatternFly remain the implementation systems — Felt provides the shared tokens, principles, and brand layer that make them feel like one Red Hat.</p>
+      </rh-accordion-panel>
+
+      <rh-accordion-header>Do I need to migrate my existing RHDS or PatternFly project?</rh-accordion-header>
+      <rh-accordion-panel>
+        <p>No immediate migration is required. Both design systems continue to be maintained and supported. Felt will ship as progressive enhancements — new tokens, guidance, and optional theme packages — so teams can adopt at their own pace.</p>
+      </rh-accordion-panel>
+
+      <rh-accordion-header>How will Felt work with AI-assisted workflows?</rh-accordion-header>
+      <rh-accordion-panel>
+        <p>Felt will include design guidance, documentation, and skills that AI agents can integrate into your tools and workflows — from code generation to design linting — helping you stay consistent without slowing down.</p>
+      </rh-accordion-panel>
+
+      <rh-accordion-header>Where can I follow progress and contribute?</rh-accordion-header>
+      <rh-accordion-panel>
+        <p>This site will be the primary home for Felt updates. You can also follow the <a href="https://github.com/patternfly">PatternFly GitHub organization</a>, join design reviews, and reach the team at the contact link below.</p>
+      </rh-accordion-panel>
+    </rh-accordion>
+  </div>
+</section>
+
+<!-- ═════════════════ ARTICLES ═════════════════ -->
+<section class="felt-section felt-articles" aria-labelledby="articles-heading">
+  <div class="felt-container">
+    <h2 id="articles-heading" class="felt-articles__heading">Read more about the work behind Felt</h2>
+    <div class="felt-articles__grid">
+      <article class="felt-article-card">
+        <div class="felt-article-card__media" aria-hidden="true">
+          <span>Article image</span>
+        </div>
+        <div class="felt-article-card__body">
+          <h3 class="felt-article-card__heading"><a href="#">Designing a unified design language for Red Hat</a></h3>
+        </div>
+      </article>
+
+      <article class="felt-article-card">
+        <div class="felt-article-card__media" aria-hidden="true">
+          <span>Article image</span>
+        </div>
+        <div class="felt-article-card__body">
+          <h3 class="felt-article-card__heading"><a href="#">Bridging marketing and product with shared tokens</a></h3>
+        </div>
+      </article>
+
+      <article class="felt-article-card">
+        <div class="felt-article-card__media" aria-hidden="true">
+          <span>Article image</span>
+        </div>
+        <div class="felt-article-card__body">
+          <h3 class="felt-article-card__heading"><a href="#">How AI is shaping the future of design systems</a></h3>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ CONTACT ═════════════════ -->
+<section class="felt-section felt-contact felt-section--tight" aria-labelledby="contact-heading">
+  <div class="felt-container">
+    <h2 id="contact-heading" class="felt-contact__heading">Contact us</h2>
+    <p class="felt-contact__body">To contact a Felt team member or to get involved, send us an <a href="mailto:felt@redhat.com">e-mail</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ═════════════════ FOOTER — universal only ═════════════════ -->
+<rh-footer-universal>
+  <ul slot="links-primary">
+    <li><a href="https://www.redhat.com/en/about/company">About Red Hat</a></li>
+    <li><a href="https://www.redhat.com/en/jobs">Jobs</a></li>
+    <li><a href="https://www.redhat.com/en/events">Events</a></li>
+    <li><a href="https://www.redhat.com/en/about/office-locations">Locations</a></li>
+    <li><a href="https://www.redhat.com/en/contact">Contact Red Hat</a></li>
+    <li><a href="https://www.redhat.com/en/blog">Red Hat Blog</a></li>
+    <li><a href="https://www.redhat.com/en/about/our-culture/diversity-equity-inclusion">Inclusion at Red Hat</a></li>
+    <li><a href="https://coolstuff.redhat.com/">Cool Stuff Store</a></li>
+    <li><a href="https://www.redhat.com/en/summit">Red Hat Summit</a></li>
+  </ul>
+  <ul slot="links-secondary">
+    <li><a href="https://www.redhat.com/en/about/privacy-policy">Privacy statement</a></li>
+    <li><a href="https://www.redhat.com/en/about/terms-use">Terms of use</a></li>
+    <li><a href="https://www.redhat.com/en/about/all-policies-guidelines">All policies and guidelines</a></li>
+    <li><a href="https://www.redhat.com/en/about/digital-accessibility">Digital accessibility</a></li>
+    <li><a href="#" id="open-cookie-prefs">Cookie preferences</a></li>
+  </ul>
+  <rh-footer-copyright slot="secondary-start">© 2026 Red Hat</rh-footer-copyright>
+  <rh-footer-social-link slot="tertiary" icon="linkedin" href="https://www.linkedin.com/company/red-hat" accessible-label="LinkedIn"></rh-footer-social-link>
+  <rh-footer-social-link slot="tertiary" icon="youtube" href="https://www.youtube.com/user/RedHatVideos" accessible-label="YouTube"></rh-footer-social-link>
+  <rh-footer-social-link slot="tertiary" icon="facebook" href="https://www.facebook.com/redhatinc" accessible-label="Facebook"></rh-footer-social-link>
+  <rh-footer-social-link slot="tertiary" icon="x" href="https://twitter.com/RedHat" accessible-label="X"></rh-footer-social-link>
+  <rh-footer-social-link slot="tertiary" icon="instagram" href="https://www.instagram.com/redhat" accessible-label="Instagram"></rh-footer-social-link>
+</rh-footer-universal>
+
+<script type="module">
+  import "@rhds/elements/rh-card/rh-card.js";
+  import "@rhds/elements/rh-cta/rh-cta.js";
+  import "@rhds/elements/rh-accordion/rh-accordion.js";
+  import "@rhds/elements/rh-accordion/rh-accordion-header.js";
+  import "@rhds/elements/rh-accordion/rh-accordion-panel.js";
+  import "@rhds/elements/rh-footer/rh-footer-universal.js";
+
+  // Enforce single-open accordion (Figma is 4 panels, spec says single)
+  document.addEventListener("DOMContentLoaded", () => {
+    const acc = document.querySelector("rh-accordion");
+    if (!acc) return;
+    acc.addEventListener("expand", () => {
+      const expanded = [...acc.querySelectorAll("rh-accordion-header[expanded]")];
+      if (expanded.length <= 1) return;
+      for (const h of expanded.slice(0, -1)) h.expanded = false;
+    });
+  });
+</script>

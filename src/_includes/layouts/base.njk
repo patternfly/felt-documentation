@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>{{ title or "Felt Design System" }}</title>
+  <meta name="description" content="{{ description or "The Felt Design System is our combined marketing and product design system — delivering Red Hat's next generation of user experiences." }}" />
+  <link rel="icon" href="{{ '/' | url }}assets/images/favicon.svg" type="image/svg+xml" />
+
+  <!-- RHDS design tokens (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@rhds/tokens@3.2.0/css/default-theme.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@rhds/tokens@3.2.0/css/color-palette.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@rhds/tokens@3.2.0/css/global.css" />
+
+  <!-- RHDS lightdom CSS — only what exists in this version -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@rhds/elements@5.0.0/elements/rh-footer/rh-footer-universal-lightdom.css" />
+
+  <!-- Site styles -->
+  <link rel="stylesheet" href="{{ '/css/site.css' | url }}" />
+
+  <!-- Import map for RHDS Web Components (jsDelivr) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "@rhds/elements/": "https://cdn.jsdelivr.net/npm/@rhds/elements@5.0.0/elements/",
+        "@rhds/elements/lib/": "https://cdn.jsdelivr.net/npm/@rhds/elements@5.0.0/lib/",
+        "@rhds/tokens/": "https://cdn.jsdelivr.net/npm/@rhds/tokens@3.2.0/",
+        "@rhds/tokens/css/": "https://cdn.jsdelivr.net/npm/@rhds/tokens@3.2.0/css/",
+        "@rhds/icons": "https://cdn.jsdelivr.net/npm/@rhds/icons@2.2.0/icons.js",
+        "@rhds/icons/": "https://cdn.jsdelivr.net/npm/@rhds/icons@2.2.0/",
+        "@patternfly/pfe-core": "https://cdn.jsdelivr.net/npm/@patternfly/pfe-core@6.0.0/core.js",
+        "@patternfly/pfe-core/": "https://cdn.jsdelivr.net/npm/@patternfly/pfe-core@6.0.0/",
+        "@lit/reactive-element": "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/reactive-element.js",
+        "@lit/reactive-element/": "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/",
+        "@lit/context": "https://cdn.jsdelivr.net/npm/@lit/context@1.1.6/development/index.js",
+        "lit": "https://cdn.jsdelivr.net/npm/lit@3.3.3/index.js",
+        "lit/": "https://cdn.jsdelivr.net/npm/lit@3.3.3/",
+        "lit-element/lit-element.js": "https://cdn.jsdelivr.net/npm/lit-element@4.2.2/lit-element.js",
+        "lit-html": "https://cdn.jsdelivr.net/npm/lit-html@3.3.3/lit-html.js",
+        "lit-html/": "https://cdn.jsdelivr.net/npm/lit-html@3.3.3/",
+        "tslib": "https://cdn.jsdelivr.net/npm/tslib@2.8.1/tslib.es6.mjs"
+      },
+      "scopes": {
+        "https://cdn.jsdelivr.net/npm/@rhds/elements@5.0.0/": {
+          "lit": "https://cdn.jsdelivr.net/npm/lit@3.3.3/index.js",
+          "lit/": "https://cdn.jsdelivr.net/npm/lit@3.3.3/",
+          "tslib": "https://cdn.jsdelivr.net/npm/tslib@2.8.1/tslib.es6.mjs"
+        }
+      }
+    }
+  </script>
+  <script async src="https://ga.jspm.io/npm:es-module-shims@1.8.2/dist/es-module-shims.js"></script>
+  {% block head %}{% endblock %}
+</head>
+<body class="felt-theme">
+  <a class="felt-skip-link" href="#main-content">Skip to main content</a>
+  {{ content | safe }}
+  {% block scripts %}{% endblock %}
+</body>
+</html>
